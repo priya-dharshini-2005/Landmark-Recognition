@@ -1,232 +1,164 @@
-# Google Landmark Recognition Using Deep Learning
+# 🏛️ Landmark Recognition Using Custom CNN
 
 ## 📌 Project Overview
 
-This project focuses on **Google Landmark Recognition**, an image classification task where a deep learning model identifies the landmark represented in an input image.
+Landmark Recognition is a deep learning-based image classification project developed to identify different landmarks from images. The project uses a **Custom Convolutional Neural Network (CNN)** to learn visual features such as edges, shapes, textures, and patterns from landmark images and classify them into their respective categories.
 
-The project uses **TensorFlow/Keras** and an **EfficientNetB0 pretrained model** for transfer learning. Data augmentation, class weighting, early stopping, learning-rate reduction, and fine-tuning are used to improve model generalization.
+Unlike transfer-learning approaches that use pretrained architectures such as ResNet, VGG, or MobileNet, this project uses a **custom-built CNN architecture** trained directly on the landmark dataset.
 
 ## 🎯 Objectives
 
-* Build an image classification model for landmark recognition.
-* Preprocess and resize landmark images.
-* Apply data augmentation to improve model generalization.
-* Handle class imbalance using class weights.
-* Use a pretrained **EfficientNetB0** model for feature extraction.
-* Fine-tune the pretrained model for the landmark classification task.
-* Evaluate the model using training and validation performance.
+* Build an image classification system for landmark recognition.
+* Preprocess landmark images for deep learning.
+* Train a custom CNN model to recognize different landmark categories.
+* Evaluate the performance of the trained model.
+* Test the model on unseen images.
 
-## 🗂️ Dataset
+## 🗂️ Project Workflow
 
-The project uses a Google Landmark Recognition dataset containing images belonging to multiple landmark classes.
+```text
+Landmark Images
+       ↓
+Data Collection
+       ↓
+Data Preprocessing
+       ↓
+Image Resizing & Normalization
+       ↓
+Data Augmentation
+       ↓
+Custom CNN
+       ↓
+Model Training
+       ↓
+Model Evaluation
+       ↓
+Landmark Prediction
+```
 
-The dataset is organized using image paths and corresponding landmark IDs.
+## 🧠 Model Architecture
 
-The notebook performs:
+A **Custom CNN (Convolutional Neural Network)** is used for this project.
 
-* Image loading
-* Image resizing
-* Label encoding
-* Training/validation splitting
-* Class distribution analysis
-* Image visualization
-* TensorFlow dataset creation
+The CNN learns image features through convolutional layers. Pooling layers help reduce the spatial dimensions of the feature maps while retaining important information. The extracted features are then passed through fully connected layers, and the final classification layer predicts the corresponding landmark category.
+
+The model was designed and trained specifically for this project rather than using a pretrained CNN architecture.
+
+## 🔧 Data Preprocessing
+
+The images are preprocessed before being provided to the CNN model. The preprocessing pipeline includes:
+
+* Resizing images to a common input size.
+* Normalizing image pixel values.
+* Preparing the class labels.
+* Creating suitable training and validation/test data.
+* Applying data augmentation where required.
+
+These steps help provide consistent input to the model and improve its ability to generalize to new images.
+
+## 🔄 Data Augmentation
+
+Data augmentation is used to increase the diversity of the training images. Different transformations can create variations of existing images, helping the CNN learn more robust visual features and reduce dependence on the exact appearance of the training images.
+
+## 🏋️ Model Training
+
+The custom CNN is trained using the prepared landmark image dataset. During training, the model learns to minimize the classification loss by adjusting its trainable parameters. Training performance is monitored using training and validation metrics to understand how well the model learns from the data.
+
+## 📊 Model Evaluation
+
+After training, the model is evaluated using images that were not used during the training process. This helps measure how well the CNN can generalize to unseen landmark images.
+
+The project evaluates the model using classification performance metrics and visualizations such as accuracy/loss curves and prediction results, where applicable.
+
+> **Note:** Add the exact accuracy, loss, number of classes, and other final metrics from your notebook here before publishing the repository.
+
+## 🖼️ Prediction
+
+The trained CNN can receive a new landmark image as input and predict the corresponding landmark class. This demonstrates the model's ability to apply the visual patterns learned during training to previously unseen images.
 
 ## 🛠️ Technologies Used
 
 * Python
-* TensorFlow
-* Keras
+* TensorFlow / Keras
+* Convolutional Neural Network (CNN)
 * NumPy
 * Pandas
-* OpenCV
 * Matplotlib
 * Scikit-learn
 * Jupyter Notebook
 
-## 🧠 Model Architecture
-
-The project uses **EfficientNetB0** with ImageNet pretrained weights.
-
-### Architecture
-
-```text
-Input Image
-     ↓
-Data Augmentation
-     ↓
-EfficientNetB0
-(Pretrained on ImageNet)
-     ↓
-Global Average Pooling
-     ↓
-Dropout
-     ↓
-Dense Classification Layer
-     ↓
-Landmark Class Prediction
-```
-
-Initially, the pretrained EfficientNetB0 layers are frozen and used as a feature extractor.
-
-The model is then fine-tuned by unfreezing the final layers of EfficientNetB0 with a smaller learning rate.
-
-## 🔄 Data Augmentation
-
-The project applies augmentation techniques including:
-
-* Random horizontal flipping
-* Random rotation
-* Random zoom
-* Random contrast
-
-These transformations help the model become more robust to variations in the input images.
-
-## ⚖️ Handling Class Imbalance
-
-The dataset contains classes with different numbers of images.
-
-To reduce the effect of class imbalance, **class weights** are calculated and passed during model training.
-
-This helps give more importance to classes with fewer training samples.
-
-## 🚀 Training Strategy
-
-Training is performed in two phases.
-
-### Phase 1 — Transfer Learning
-
-The EfficientNetB0 backbone is frozen and only the classification layer is trained.
-
-```text
-EfficientNetB0 → Frozen
-Classification Head → Trainable
-```
-
-### Phase 2 — Fine-Tuning
-
-The pretrained backbone is partially unfrozen and the final layers are fine-tuned using a smaller learning rate.
-
-```text
-EfficientNetB0 → Partially Trainable
-Classification Head → Trainable
-```
-
-## 📉 Training Callbacks
-
-The project uses:
-
-* Early Stopping
-* ReduceLROnPlateau
-* Model Checkpointing
-
-These callbacks help prevent unnecessary training and preserve the best-performing model.
-
-## 🧹 Notebook Improvements
-
-Several issues in the original notebook were fixed during development:
-
-* Completed the `create_model()` function.
-* Fixed missing augmentation-layer imports.
-* Removed the duplicate `RandomFlip` layer.
-* Removed duplicate class-weight calculations.
-* Passed `class_weights`, `train_ds`, and `val_ds` explicitly to the training function.
-* Corrected image resizing issues caused by `IMG_SIZE`.
-* Fixed TensorFlow/Keras loss configuration.
-* Added transfer learning and fine-tuning stages.
-
-## 📊 Model Evaluation
-
-The notebook evaluates the model using:
-
-* Training loss
-* Training accuracy
-* Validation loss
-* Validation accuracy
-
-The training history can also be visualized to understand model learning and overfitting.
-
 ## 📁 Project Structure
 
 ```text
-Google-Landmark-Recognition/
+Landmark-Recognition/
 │
-├── google-landmark-recognation.ipynb
-├── best_landmark_model.keras
+├── Landmark-recognation.ipynb
 ├── README.md
 │
-└── dataset/
-    ├── train/
-    └── validation/
+├── dataset/
+│   ├── train/
+│   ├── validation/
+│   └── test/
+│
+└── results/
+    ├── accuracy.png
+    ├── loss.png
+    └── predictions/
 ```
 
-> The complete dataset is not included in this repository because of its large size.
+*Update the folder structure according to the files you actually upload to GitHub.*
 
-## ▶️ How to Run
+## 🚀 How to Run
 
 ### 1. Clone the repository
 
 ```bash
 git clone <your-github-repository-url>
-cd Google-Landmark-Recognition
+cd Landmark-Recognition
 ```
 
-### 2. Install dependencies
+### 2. Install the required libraries
 
 ```bash
-pip install tensorflow numpy pandas matplotlib opencv-python scikit-learn
+pip install tensorflow numpy pandas matplotlib scikit-learn jupyter
 ```
 
 ### 3. Open the notebook
 
 ```bash
-jupyter notebook google-landmark-recognation.ipynb
+jupyter notebook Landmark-recognation.ipynb
 ```
 
-### 4. Configure the dataset path
+### 4. Run the notebook
 
-Update the dataset/image paths in the notebook according to your local or cloud environment.
+Run the cells sequentially to perform preprocessing, train the custom CNN, evaluate the model, and generate predictions.
 
-### 5. Run the notebook
+## 📈 Results
 
-Execute the cells in order to:
+The custom CNN was successfully developed for the landmark recognition task. The model learns visual characteristics from the training images and uses those learned features to classify landmark images.
 
-1. Load the dataset
-2. Preprocess images
-3. Encode labels
-4. Create TensorFlow datasets
-5. Build the EfficientNetB0 model
-6. Train the classification head
-7. Fine-tune the pretrained model
-8. Evaluate the model
+**Final performance:** Add the actual accuracy and evaluation results obtained from the notebook here.
 
-## 📌 Key Learning Outcomes
+## 💡 Key Learnings
 
-Through this project, I worked with:
+Through this project, I gained practical experience in:
 
+* Image preprocessing
+* Computer vision
+* CNN architecture design
 * Image classification
-* CNN-based computer vision
-* Transfer learning
-* EfficientNetB0
 * Data augmentation
-* Class imbalance
-* Class weighting
-* TensorFlow `tf.data`
-* Model fine-tuning
-* Learning-rate scheduling
-* Model checkpointing
-* Deep learning model evaluation
+* Deep learning model training
+* Model evaluation
+* Prediction on unseen images
 
 ## 🔮 Future Improvements
 
-Possible improvements include:
+The project can be further improved by:
 
-* Increasing the number of training images for underrepresented landmark classes.
-* Further tuning EfficientNetB0 layers.
-* Experimenting with EfficientNetB1/B2 or other pretrained architectures.
-* Improving image preprocessing.
-* Performing more detailed per-class evaluation.
-* Using additional evaluation metrics and confusion-matrix analysis.
-* Deploying the trained model as a web application or API.
-
-⭐ If you find this project useful, consider giving the repository a star!
+* Increasing the size and diversity of the dataset.
+* Improving class balance.
+* Performing more extensive hyperparameter tuning.
+* Experimenting with deeper CNN architectures.
+* Comparing the custom CNN with pretrained transfer-learning models.
+* Deploying the trained model as a web application.
